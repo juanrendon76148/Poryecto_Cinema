@@ -9,7 +9,12 @@ compras_numero = []
 compras_cliente = []
 compras_funcion = []
 compras_cantidad = []
- 
+compras_puestos = []
+compras_cargo = []
+compras_subtotal = []
+compras_descuento = []
+compras_total = []
+compras_estado = []  
 
 numero_actual = 1
 opcion_menu = ""
@@ -51,7 +56,103 @@ while opcion_menu != "7":
                 misterio_dispo.append(i + 1)
         print("   Puestos disponibles:", misterio_dispo)
 
-    
+    # Punto 2:
+
+    elif opcion_menu == "2":
+        print("REGISTRAR COMPRA")
+        cliente = input("Ingrese el nombre del cliente: ")
+        while cliente == "":
+            print("No atendemos gente que no tenga nombre.")
+            cliente = input("Ingrese el nombre del cliente: ")
+
+        print("Seleccione la funcion:")
+        print("1. Aventura ($16000)")
+        print("2. Comedia ($14000)")
+        print("3. Misterio ($18000)")
+        op_func = input("Opcion (1-3): ")
+
+        while op_func != "1" and op_func != "2" and op_func != "3":
+            print("Opcion invalida.")
+            op_func = input("Opcion (1-3): ")
+
+        if op_func == "1":
+            nombre_func = "Aventura"
+            precio_base = 16000
+            lista_puestos_func = puestos_aventura
+        elif op_func == "2":
+            nombre_func = "Comedia"
+            precio_base = 14000
+            lista_puestos_func = puestos_comedia
+        else:
+            nombre_func = "Misterio"
+            precio_base = 18000
+            lista_puestos_func = puestos_misterio
+
+        cantidad_libres = 0
+        puestos_libres_mostrar = []
+        for i in range(12):
+            if lista_puestos_func[i] == 0:
+                cantidad_libres = cantidad_libres + 1
+                puestos_libres_mostrar.append(i + 1)
+
+        if cantidad_libres == 0:
+            print("No hay puestos disponibles para esta funcion.")
+        else:
+            print("Puestos disponibles:", puestos_libres_mostrar)
+            cantidad = int(input("¿Cuantas entradas desea comprar?: "))
+            while cantidad < 1 or cantidad > cantidad_libres:
+                print("Cantidad invalida. Debe ser entre 1 y", cantidad_libres)
+                cantidad = int(input("¿Cuantas entradas desea comprar?: "))
+
+            puestos_elegidos = []
+            contador_puestos = 0
+            while contador_puestos < cantidad:
+                puesto = int(input("Ingrese el numero de puesto (1-12): "))
+                if puesto < 1 or puesto > 12:
+                    print("Error: El puesto debe estar entre 1 y 12.")
+                elif lista_puestos_func[puesto - 1] == 1:
+                    print("Error: Ese puesto ya esta ocupado.")
+                else:
+                    lista_puestos_func[puesto - 1] = 1
+                    puestos_elegidos.append(puesto)
+                    contador_puestos = contador_puestos + 1
+
+            cargo = float(input("Ingrese el cargo adicional por entrada (puede ser 0): "))
+            while cargo < 0:
+                print("El cargo no puede ser negativo.")
+                cargo = float(input("Ingrese el cargo adicional por entrada (puede ser 0): "))
+
+            subtotal = (precio_base + cargo) * cantidad
+            if cantidad >= 4:
+                descuento = subtotal * 0.15
+            else:
+                descuento = 0.0
+            total = subtotal - descuento
+
+            compras_numero.append(numero_actual)
+            compras_cliente.append(cliente)
+            compras_funcion.append(nombre_func)
+            compras_cantidad.append(cantidad)
+            compras_puestos.append(puestos_elegidos)
+            compras_cargo.append(cargo)
+            compras_subtotal.append(subtotal)
+            compras_descuento.append(descuento)
+            compras_total.append(total)
+            compras_estado.append("Activa")
+
+            print("Compra hecha Awo")
+            print("Numero de compra:", numero_actual)
+            print("Cliente:", cliente)
+            print("Funcion:", nombre_func)
+            print("Cantidad:", cantidad)
+            print("Puestos:", puestos_elegidos)
+            print("Cargo adicional por entrada: $", cargo)
+            print("Subtotal: $", subtotal)
+            print("Descuento (15%): $", descuento)
+            print("Total a pagar: $", total)
+
+            numero_actual = numero_actual + 1
+
     
 
     elif opcion_menu == "7":
