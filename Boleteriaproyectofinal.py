@@ -223,7 +223,79 @@ while opcion_menu != "7":
                 print("Cliente nuevo:", compras_cliente[posicion])
                 print("Funcion:", compras_funcion[posicion], "| Puestos:", compras_puestos[posicion])
 
-    
+         # Punto 5
+
+    elif opcion_menu == "5":
+        print("Cancelar la compra.")
+        if len(compras_numero) == 0:
+            print("No hay compras registradas.")
+        else:
+            num_cancelar = int(input("Ingrese el numero de compra a cancelar: "))
+            posicion = -1
+            for i in range(len(compras_numero)):
+                if compras_numero[i] == num_cancelar:
+                    posicion = i
+
+            if posicion == -1:
+                print("No se encontro ese numero de compra.")
+            elif compras_estado[posicion] == "Cancelada":
+                print("Esta compra ya estaba cancelada.")
+            else:
+                print("Informacion de la compra antes de cancelar:")
+                print("Compra #:", compras_numero[posicion], "| Estado:", compras_estado[posicion])
+                print("Cliente:", compras_cliente[posicion], "| Funcion:", compras_funcion[posicion])
+                print("Puestos ocupados por esta compra:", compras_puestos[posicion])
+
+                func = compras_funcion[posicion]
+                puestos_cancelados = compras_puestos[posicion]
+
+                for p in puestos_cancelados:
+                    if func == "Aventura":
+                        puestos_aventura[p - 1] = 0
+                    elif func == "Comedia":
+                        puestos_comedia[p - 1] = 0
+                    elif func == "Misterio":
+                        puestos_misterio[p - 1] = 0
+
+                compras_estado[posicion] = "Cancelada"
+
+                print("Informacion de la cancelacion:")
+                print("Compra #:", compras_numero[posicion], "| Estado:", compras_estado[posicion])
+                print("Cliente:", compras_cliente[posicion], "| Funcion:", compras_funcion[posicion])
+                print("Los puestos", puestos_cancelados, "han sido cancelados.")
+
+    # Punto 6
+   
+    elif opcion_menu == "6":
+        print("Resumen de cada funcion:")
+        
+        for f in range(3):
+            nombre_f = nombres_funciones[f]
+            entradas_vigentes = 0
+            puestos_libres = 0
+            recaudo_vigente = 0.0
+
+            if nombre_f == "Aventura":
+                lista_p = puestos_aventura
+            elif nombre_f == "Comedia":
+                lista_p = puestos_comedia
+            else:
+                lista_p = puestos_misterio
+
+            for i in range(12):
+                if lista_p[i] == 1:
+                    entradas_vigentes = entradas_vigentes + 1
+                else:
+                    puestos_libres = puestos_libres + 1
+
+            for j in range(len(compras_numero)):
+                if compras_funcion[j] == nombre_f and compras_estado[j] == "Activa":
+                    recaudo_vigente = recaudo_vigente + compras_total[j]
+
+            print("Funcion:", nombre_f)
+            print("  Entradas vigentes:", entradas_vigentes)
+            print("  Puestos libres:", puestos_libres)
+            print("  Recaudo vigente: $", recaudo_vigente)
 
     elif opcion_menu == "7":
         print("Programa finalizado. ¡Gracias por venir a nuestro cine!")
