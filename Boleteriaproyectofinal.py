@@ -301,4 +301,4 @@ while opcion_menu != "7":
         print("Programa finalizado. ¡Gracias por venir a nuestro cine!")
 
     else:
-        print("Opcion incorrecta. Intente nuevamente.")
+        print("Opcion incorrecta. No intente mas ya cerramos >:v")
