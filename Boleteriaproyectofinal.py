@@ -153,7 +153,7 @@ while opcion_menu != "7":
 
             numero_actual = numero_actual + 1
 
-            
+
      # Punto 3: 
 
     elif opcion_menu == "3":
@@ -190,6 +190,38 @@ while opcion_menu != "7":
             else:
                 print("Opcion invalida.")
 
+    # Punto 4
+
+    elif opcion_menu == "4":
+        print("Cambiar nombre del cliente.")
+        if len(compras_numero) == 0:
+            print("No hay compras registradas.")
+        else:
+            num_buscar = int(input("Ingrese el numero de compra: "))
+            posicion = -1
+            for i in range(len(compras_numero)):
+                if compras_numero[i] == num_buscar:
+                    posicion = i
+
+            if posicion == -1:
+                print("No existe una compra con ese numero.")
+            else:
+                print("Informacion de la compra antes del cambio:")
+                print("Compra #:", compras_numero[posicion])
+                print("Cliente actual:", compras_cliente[posicion])
+                print("Funcion:", compras_funcion[posicion], "| Puestos:", compras_puestos[posicion])
+
+                nuevo_nombre = input("\nIngrese el nuevo nombre del cliente: ")
+                while nuevo_nombre == "":
+                    print("No atendemos gente que no tenga nombre.")
+                    nuevo_nombre = input("Ingrese el nuevo nombre del cliente: ")
+
+                compras_cliente[posicion] = nuevo_nombre
+
+                print("Informacion de la compra despues del cambio:")
+                print("Compra #:", compras_numero[posicion])
+                print("Cliente nuevo:", compras_cliente[posicion])
+                print("Funcion:", compras_funcion[posicion], "| Puestos:", compras_puestos[posicion])
 
     
 
