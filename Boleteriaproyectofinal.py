@@ -153,6 +153,44 @@ while opcion_menu != "7":
 
             numero_actual = numero_actual + 1
 
+            
+     # Punto 3: 
+
+    elif opcion_menu == "3":
+        print(" Registros de compras")
+        if len(compras_numero) == 0:
+            print("No hay compras registradas.")
+        else:
+            print("1. Mostrar todas las compras")
+            print("2. Buscar por nombre de cliente")
+            sub_op = input("Seleccione una opcion: ")
+
+            if sub_op == "1":
+                for i in range(len(compras_numero)):
+                    print("----------------------------------------")
+                    print("Compra #:", compras_numero[i], "| Estado:", compras_estado[i])
+                    print("Cliente:", compras_cliente[i], "| Funcion:", compras_funcion[i])
+                    print("Cantidad:", compras_cantidad[i], "| Puestos:", compras_puestos[i])
+                    print("Cargo c/u: $", compras_cargo[i], "| Subtotal: $", compras_subtotal[i])
+                    print("Descuento: $", compras_descuento[i], "| Total: $", compras_total[i])
+
+            elif sub_op == "2":
+                nombre_buscar = input("Ingrese el nombre del cliente a buscar: ").lower()
+                encontrado = False
+                for i in range(len(compras_numero)):
+                    if nombre_buscar in compras_cliente[i].lower():
+                        encontrado = True
+                        print("----------------------------------------")
+                        print("Compra #:", compras_numero[i], "| Estado:", compras_estado[i])
+                        print("Cliente:", compras_cliente[i], "| Funcion:", compras_funcion[i])
+                        print("Cantidad:", compras_cantidad[i], "| Puestos:", compras_puestos[i])
+                        print("Total: $", compras_total[i])
+                if encontrado == False:
+                    print("No se encontraron compras con ese nombre.")
+            else:
+                print("Opcion invalida.")
+
+
     
 
     elif opcion_menu == "7":
